@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỷ Niệm Đẹp - 20/11</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Slideshow container */
+        .slideshow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            overflow: hidden;
+        }
+
+        .slide-wrapper {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            height: 80%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide.active {
+            opacity: 1;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .slide.exit {
+            animation: slideOutLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutLeft {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+        }
+
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide-counter {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 20px;
+            background: rgba(118, 75, 162, 0.8);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .slide-caption {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 18px;
+            background: rgba(102, 126, 234, 0.9);
+            padding: 15px 30px;
+            border-radius: 10px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .film-strip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #333 0px,
+                #333 40px,
+                #666 40px,
+                #666 60px
+            );
+            z-index: 11;
+        }
+
+        .film-strip.bottom {
+            top: auto;
+            bottom: 0;
+        }
+
+        .nav-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 50px;
+            color: white;
+            cursor: pointer;
+            background: rgba(118, 75, 162, 0.7);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            z-index: 10;
+            user-select: none;
+        }
+
+        .nav-arrow:hover {
+            background: rgba(118, 75, 162, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.left {
+            left: 30px;
+        }
+
+        .nav-arrow.right {
+            right: 30px;
+        }
+
+        .close-slideshow {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            z-index: 12;
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(255, 75, 75, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .close-slideshow::before,
+        .close-slideshow::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .close-slideshow::before {
+            transform: rotate(45deg);
+        }
+
+        .close-slideshow::after {
+            transform: rotate(-45deg);
+        }
+
+        .close-slideshow:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: linear-gradient(135deg, #ff4b2b 0%, #ff416c 100%);
+            box-shadow: 0 8px 30px rgba(255, 75, 75, 0.6);
+        }
+
+        .close-slideshow:hover::before {
+            width: 35px;
+        }
+
+        .close-slideshow:hover::after {
+            width: 35px;
+        }
+
+        .close-slideshow:active {
+            transform: rotate(90deg) scale(0.95);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 3s linear;
+            z-index: 11;
+        }
+
+        .progress-bar.active {
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: slideUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-overlay {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            z-index: 1001;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: scale(1.1) rotate(-10deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .back-btn::before {
+            content: '←';
+            font-size: 30px;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        /* Modal cho xem ảnh phóng to */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            to {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #ff6b6b;
+        }
+
+        .petal {
+            position: fixed;
+            top: -50px;
+            font-size: 20px;
+            animation: petal-fall linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes petal-fall {
+            0% {
+                top: -50px;
+                transform: translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                top: 100vh;
+                transform: translateX(100px) rotate(720deg);
+                opacity: 0.3;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .gallery-container {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
+                padding: 10px;
+            }
+
+            .photo-card img {
+                height: 200px;
+            }
+
+            body {
+                padding: 60px 10px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-btn" title="Quay lại"></a>
+
+    <!-- Slideshow tự động -->
+    <div class="slideshow-container" id="slideshow">
+        <div class="film-strip"></div>
+        <div class="film-strip bottom"></div>
+        <div class="slide-counter" id="slideCounter">1 / 10</div>
+        <div class="close-slideshow" onclick="closeSlideshow()"></div>
+        <div class="nav-arrow left" onclick="changeSlide(-1)">❮</div>
+        <div class="nav-arrow right" onclick="changeSlide(1)">❯</div>
+        <div class="slide-wrapper" id="slideWrapper">
+            <!-- Slides sẽ được thêm bằng JavaScript -->
+        </div>
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="header" style="display: none;" id="header">
+        <h1>📸 Kỷ Niệm Đẹp Cùng Thầy 📸</h1>
+        <p>Những khoảnh khắc đáng nhớ bên Thầy Lê Trung Hiếu</p>
+    </div>
+
+    <div class="gallery-container" id="gallery" style="display: none;">
+        <!-- Ảnh sẽ được thêm bằng JavaScript -->
+    </div>
+
+    <!-- Modal xem ảnh phóng to -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Danh sách các ảnh
+        const images = [
+            'imgs/z7242235068040_851af8fdc710b656271f90fb354271b2.jpg',
+            'imgs/z7242235121961_95ee652dc0912e5666950cbb3de95352.jpg',
+            'imgs/z7242235173304_588256b8da7498471d12d2d339a69b1b.jpg',
+            'imgs/z7242235175129_a568a51ef2dcef95b68fb033ae616d09.jpg',
+            'imgs/z7242235193388_6f4c0473a2dd5dd85b196230dacff413.jpg',
+            'imgs/z7242235227826_ae286b48dc5309b6798fc7fae0bcc3c9.jpg',
+            'imgs/z7242235263128_05292af1eb5cf50c1afad8141675199d.jpg',
+            'imgs/z7242243146131_dc3022724983abe008627bcc1555965a.jpg',
+            'imgs/z7242243151517_a6ad82cacefcf37aae9b5c4a475210c2.jpg',
+            'imgs/z7242243169311_c2d79b40688c9a2f5efb28a55957ddcc.jpg'
+        ];
+
+        let currentSlide = 0;
+        let slideInterval;
+        const slideDuration = 3000; // 3 giây mỗi ảnh
+
+        // Tạo slideshow
+        function createSlideshow() {
+            const slideWrapper = document.getElementById('slideWrapper');
+            
+            images.forEach((img, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide';
+                if (index === 0) slide.classList.add('active');
+                
+                const image = document.createElement('img');
+                image.src = img;
+                image.alt = `Kỷ niệm ${index + 1}`;
+                
+                const caption = document.createElement('div');
+                caption.className = 'slide-caption';
+                caption.textContent = `Kỷ niệm đẹp ${index + 1} 🌸`;
+                
+                slide.appendChild(image);
+                slide.appendChild(caption);
+                slideWrapper.appendChild(slide);
+            });
+
+            startSlideshow();
+        }
+
+        // Bắt đầu slideshow tự động
+        function startSlideshow() {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.classList.add('active');
+            
+            slideInterval = setInterval(() => {
+                changeSlide(1);
+            }, slideDuration);
+        }
+
+        // Chuyển slide
+        function changeSlide(direction) {
+            const slides = document.querySelectorAll('.slide');
+            const progressBar = document.getElementById('progressBar');
+            
+            // Reset progress bar
+            progressBar.classList.remove('active');
+            setTimeout(() => progressBar.classList.add('active'), 50);
+
+            // Xóa class active và exit
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('exit');
+            
+            setTimeout(() => {
+                slides[currentSlide].classList.remove('exit');
+            }, 800);
+
+            // Tính slide mới
+            currentSlide = (currentSlide + direction + images.length) % images.length;
+            
+            // Thêm class active cho slide mới
+            slides[currentSlide].classList.add('active');
+            
+            // Cập nhật counter
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${images.length}`;
+
+            // Reset interval
+            clearInterval(slideInterval);
+            startSlideshow();
+        }
+
+        // Đóng slideshow
+        function closeSlideshow() {
+            document.getElementById('slideshow').style.display = 'none';
+            document.getElementById('header').style.display = 'block';
+            document.getElementById('gallery').style.display = 'grid';
+            document.body.style.overflow = 'auto';
+            document.body.style.padding = '80px 20px 20px';
+            clearInterval(slideInterval);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('slideshow').style.display !== 'none') {
+                if (e.key === 'ArrowLeft') changeSlide(-1);
+                if (e.key === 'ArrowRight') changeSlide(1);
+                if (e.key === 'Escape') closeSlideshow();
+            }
+        });
+
+        // Xáo trộn mảng ngẫu nhiên
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Tạo gallery với ảnh ngẫu nhiên
+        function createGallery() {
+            const gallery = document.getElementById('gallery');
+            const shuffledImages = shuffleArray(images);
+            
+            shuffledImages.forEach((img, index) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                
+                const image = document.createElement('img');
+                image.src = img;
+                image.alt = `Kỷ niệm ${index + 1}`;
+                image.onclick = () => openModal(img);
+                
+                const overlay = document.createElement('div');
+                overlay.className = 'photo-overlay';
+                overlay.textContent = `Kỷ niệm ${index + 1} 🌸`;
+                
+                card.appendChild(image);
+                card.appendChild(overlay);
+                gallery.appendChild(card);
+            });
+        }
+
+        // Mở modal xem ảnh
+        function openModal(imgSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImg.src = imgSrc;
+        }
+
+        // Đóng modal
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Đóng modal khi click bên ngoài ảnh
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Tạo hiệu ứng cánh hoa rơi
+        function createPetals() {
+            const petals = ['🌸', '🌺', '🌼', '🌷'];
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.left = Math.random() * 100 + 'vw';
+                    petal.style.animationDelay = Math.random() * 5 + 's';
+                    petal.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                    petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+                    document.body.appendChild(petal);
+                    
+                    setTimeout(() => {
+                        petal.remove();
+                    }, 15000);
+                }, i * 200);
+            }
+        }
+
+        // Khởi tạo trang
+        window.addEventListener('load', () => {
+            // Bắt đầu với slideshow
+            createSlideshow();
+            createGallery();
+            setTimeout(createPetals, 500);
+        });
+
+        // Tạo cánh hoa định kỳ
+        setInterval(createPetals, 12000);
+    </script>
+</body>
+</html>
